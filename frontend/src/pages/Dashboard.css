@@ -1,0 +1,38 @@
+.dashboard-container {
+    padding: 2rem;
+}
+
+.dashboard-container h1 {
+    margin-bottom: 2rem;
+}
+
+.stats-container {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    flex: 1;
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.jobs-section {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.jobs-section h2 {
+    margin-bottom: 1rem;
+}
+
+.jobs-section button {
+    width: auto;
+    padding: 0.8rem 1.5rem;
+}
