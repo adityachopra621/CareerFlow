@@ -1,10 +1,38 @@
-.dashboard-container {
-    padding: 2rem;
+body {
+    background-color: #f4f6f8;
+    font-family: Arial, sans-serif;
 }
 
-.dashboard-container h1 {
+.dashboard-container {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Header */
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     margin-bottom: 2rem;
 }
+
+.dashboard-header h1 {
+    margin: 0;
+}
+
+.logout-btn {
+    width: auto;
+    padding: 10px 20px;
+    background-color: #ef4444;
+}
+
+.logout-btn:hover {
+    background-color: #dc2626;
+}
+
+/* Stats */
 
 .stats-container {
     display: flex;
@@ -21,6 +49,37 @@
     text-align: center;
 }
 
+.stat-card h2 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+.stat-card p {
+    color: #666;
+}
+
+/* Add Job Form */
+
+.add-job-section {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    margin-bottom: 2rem;
+}
+
+.add-job-section input,
+.add-job-section select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+/* Jobs */
+
 .jobs-section {
     background-color: white;
     padding: 1.5rem;
@@ -28,11 +87,51 @@
     box-shadow: 0 4px 15px rgba(0,0,0,0.1);
 }
 
-.jobs-section h2 {
+.job-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 1rem;
     margin-bottom: 1rem;
 }
 
-.jobs-section button {
+.job-card h3 {
+    margin-top: 0;
+}
+
+/* Status Badges */
+
+.status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.applied {
+    background-color: #eab308;
+}
+
+.interview {
+    background-color: #2563eb;
+}
+
+.offer {
+    background-color: #16a34a;
+}
+
+.rejected {
+    background-color: #dc2626;
+}
+
+.job-card select {
+    margin-top: 10px;
+    padding: 8px;
+    border-radius: 6px;
+}
+
+.job-card button {
     width: auto;
-    padding: 0.8rem 1.5rem;
+    margin-top: 10px;
 }
