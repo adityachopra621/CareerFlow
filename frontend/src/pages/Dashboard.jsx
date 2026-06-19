@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import "./Dashboard.css";
 
+
 function Dashboard() {
     const [jobs, setJobs] = useState([]);
 
     const [company, setCompany] = useState("");
     const [role, setRole] = useState("");
     const [status, setStatus] = useState("");
+    const [search, setSearch] = useState("");
 
     useEffect(() => {
         const token = localStorage.getItem("token");
@@ -260,8 +262,33 @@ function Dashboard() {
                 </form>
             </div>
 
-            <div className="jobs-section">
-                <h2>Job Applications</h2>
+          <div className="jobs-section">
+    <h2>Job Applications</h2>
+
+    <input
+        type="text"
+        placeholder="Search company..."
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+    />
+
+    <br />
+    <br />
+
+    {jobs
+    .filter((job) =>
+        job.company
+            .toLowerCase()
+            .includes(search.toLowerCase())
+    )
+    .map((job) => (
+        <div
+            className="job-card"
+            key={job.id}
+        >
+            ...
+        </div>
+))}
 
                 {jobs.map((job) => (
                     <div
