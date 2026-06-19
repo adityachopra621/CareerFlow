@@ -10,15 +10,16 @@ function Signup() {
 
   async function handleSubmit(event) {
     event.preventDefault(); // Stops the page from refreshing automatically
-
-    try {
-      const response = await fetch("http://localhost:5000/auth/register", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ name, email, password }),
-      });
+try {
+  const response = await fetch(`${import.meta.env.VITE_API_URL}/auth/register`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ name, email, password }),
+  });
+  
+  // The rest of your signup logic continues here...
 
       const data = await response.json();
 

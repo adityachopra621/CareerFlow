@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import "./Dashboard.css";
 
-
 function Dashboard() {
     const [jobs, setJobs] = useState([]);
 
@@ -31,7 +30,7 @@ function Dashboard() {
             const token = localStorage.getItem("token");
 
             const response = await fetch(
-                "http://localhost:5000/jobs",
+                `${import.meta.env.VITE_API_URL}/jobs`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`,
@@ -52,15 +51,13 @@ function Dashboard() {
 
         try {
             const response = await fetch(
-                "http://localhost:5000/jobs",
+                `${import.meta.env.VITE_API_URL}/jobs`,
                 {
                     method: "POST",
-
                     headers: {
                         "Content-Type": "application/json",
                         Authorization: `Bearer ${localStorage.getItem("token")}`,
                     },
-
                     body: JSON.stringify({
                         company,
                         role,
@@ -85,7 +82,7 @@ function Dashboard() {
     async function handleDelete(id) {
         try {
             await fetch(
-                `http://localhost:5000/jobs/${id}`,
+                `${import.meta.env.VITE_API_URL}/jobs/${id}`,
                 {
                     method: "DELETE",
                     headers: {
@@ -108,15 +105,13 @@ function Dashboard() {
     async function handleStatusChange(id, newStatus) {
         try {
             const response = await fetch(
-                `http://localhost:5000/jobs/${id}`,
+                `${import.meta.env.VITE_API_URL}/jobs/${id}`,
                 {
                     method: "PATCH",
-
                     headers: {
                         "Content-Type": "application/json",
                         Authorization: `Bearer ${localStorage.getItem("token")}`,
                     },
-
                     body: JSON.stringify({
                         status: newStatus,
                     }),
@@ -160,36 +155,21 @@ function Dashboard() {
 
                 <div className="stat-card">
                     <h2>
-                        {
-                            jobs.filter(
-                                (job) =>
-                                    job.status === "Interview"
-                            ).length
-                        }
+                        {jobs.filter((job) => job.status === "Interview").length}
                     </h2>
                     <p>Interviews</p>
                 </div>
 
                 <div className="stat-card">
                     <h2>
-                        {
-                            jobs.filter(
-                                (job) =>
-                                    job.status === "Offer"
-                            ).length
-                        }
+                        {jobs.filter((job) => job.status === "Offer").length}
                     </h2>
                     <p>Offers</p>
                 </div>
 
                 <div className="stat-card">
                     <h2>
-                        {
-                            jobs.filter(
-                                (job) =>
-                                    job.status === "Rejected"
-                            ).length
-                        }
+                        {jobs.filter((job) => job.status === "Rejected").length}
                     </h2>
                     <p>Rejected</p>
                 </div>
@@ -203,9 +183,7 @@ function Dashboard() {
                         type="text"
                         placeholder="Company"
                         value={company}
-                        onChange={(e) =>
-                            setCompany(e.target.value)
-                        }
+                        onChange={(e) => setCompany(e.target.value)}
                         required
                     />
 
@@ -216,9 +194,7 @@ function Dashboard() {
                         type="text"
                         placeholder="Role"
                         value={role}
-                        onChange={(e) =>
-                            setRole(e.target.value)
-                        }
+                        onChange={(e) => setRole(e.target.value)}
                         required
                     />
 
@@ -227,128 +203,72 @@ function Dashboard() {
 
                     <select
                         value={status}
-                        onChange={(e) =>
-                            setStatus(e.target.value)
-                        }
+                        onChange={(e) => setStatus(e.target.value)}
                         required
                     >
-                        <option value="">
-                            Select Status
-                        </option>
-
-                        <option value="Applied">
-                            Applied
-                        </option>
-
-                        <option value="Interview">
-                            Interview
-                        </option>
-
-                        <option value="Offer">
-                            Offer
-                        </option>
-
-                        <option value="Rejected">
-                            Rejected
-                        </option>
+                        <option value="">Select Status</option>
+                        <option value="Applied">Applied</option>
+                        <option value="Interview">Interview</option>
+                        <option value="Offer">Offer</option>
+                        <option value="Rejected">Rejected</option>
                     </select>
 
                     <br />
                     <br />
 
-                    <button type="submit">
-                        Add Job
-                    </button>
+                    <button type="submit">Add Job</button>
                 </form>
             </div>
 
-          <div className="jobs-section">
-    <h2>Job Applications</h2>
+            {/* This whole jobs-section section was missing or cutoff below your add-job-section */}
+            <div className="jobs-section">
+                <h2>Job Applications</h2>
 
-    <input
-        type="text"
-        placeholder="Search company..."
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-    />
+                <input
+                    type="text"
+                    placeholder="Search company..."
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                />
 
-    <br />
-    <br />
+                <br />
+                <br />
 
-    {jobs
-    .filter((job) =>
-        job.company
-            .toLowerCase()
-            .includes(search.toLowerCase())
-    )
-    .map((job) => (
-        <div
-            className="job-card"
-            key={job.id}
-        >
-            ...
-        </div>
-))}
+                {jobs
+                    .filter((job) =>
+                        job.company
+                            ?.toLowerCase()
+                            .includes(search.toLowerCase())
+                    )
+                    .map((job) => (
+                        <div className="job-card" key={job.id}>
+                            <h3>{job.company}</h3>
+                            <p>{job.role}</p>
+                            <p>
+                                Status:
+                                <span className={`status ${job.status?.toLowerCase()}`} style={{ marginLeft: "10px" }}>
+                                    {job.status}
+                                </span>
+                            </p>
 
-                {jobs.map((job) => (
-                    <div
-                        className="job-card"
-                        key={job.id}
-                    >
-                        <h3>{job.company}</h3>
-
-                        <p>{job.role}</p>
-
-                        <p>
-                            Status:
-                            <span
-                                className={`status ${job.status.toLowerCase()}`}
-                                style={{
-                                    marginLeft: "10px",
-                                }}
+                            <select
+                                value={job.status}
+                                onChange={(e) => handleStatusChange(job.id, e.target.value)}
                             >
-                                {job.status}
-                            </span>
-                        </p>
+                                <option value="Applied">Applied</option>
+                                <option value="Interview">Interview</option>
+                                <option value="Offer">Offer</option>
+                                <option value="Rejected">Rejected</option>
+                            </select>
 
-                        <select
-                            value={job.status}
-                            onChange={(e) =>
-                                handleStatusChange(
-                                    job.id,
-                                    e.target.value
-                                )
-                            }
-                        >
-                            <option value="Applied">
-                                Applied
-                            </option>
+                            <br />
+                            <br />
 
-                            <option value="Interview">
-                                Interview
-                            </option>
-
-                            <option value="Offer">
-                                Offer
-                            </option>
-
-                            <option value="Rejected">
-                                Rejected
-                            </option>
-                        </select>
-
-                        <br />
-                        <br />
-
-                        <button
-                            onClick={() =>
-                                handleDelete(job.id)
-                            }
-                        >
-                            Delete
-                        </button>
-                    </div>
-                ))}
+                            <button onClick={() => handleDelete(job.id)}>
+                                Delete
+                            </button>
+                        </div>
+                    ))}
             </div>
 
         </div>
